@@ -1,6 +1,29 @@
+import { useState } from "react";
+import ImgStickerApp from "../components/ImgStickerApp";
+import { stickersNerd } from "../data/stickers";
+import { useEffect } from "react";
+
 const HomeScreen = () => {
+  const [stickers, setStickers] = useState([]);
+  const [inputValue, setInputValue] = useState("");
+
+  useEffect(() => {
+    cargaInicial();
+  }, []);
+
+  function cargaInicial() {
+    if (!JSON.parse(localStorage.getItem("stickers"))) {
+      localStorage.setItem("stickers", JSON.stringify(stickersNerd));
+    }
+    setStickers(JSON.parse(localStorage.getItem("stickers")));
+  }
+
+  const resultado = stickers.filter((sticker) =>
+    sticker.nombre.toLowerCase().includes(inputValue.toLowerCase()),
+  );
+
   return (
-    <div className="mx-auto w-1/2 pt-8 text-center">
+    <div className="mx-auto w-1/2 pt-8 text-center mb-8">
       <h1 className="text-4xl font-bold">Stickers Nerds</h1>
       <section className="mt-5">
         <form>
@@ -8,12 +31,18 @@ const HomeScreen = () => {
             className="border-2 rounded-2xl p-2 w-full"
             type="text"
             placeholder="Buscar sticker"
+            value={inputValue}
+            onChange={(e) => setInputValue(e.target.value)}
           />
         </form>
       </section>
       <section className="mt-8">
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-3">
-          <picture className="hover:transition-transform hover:rotate-2">
+          {resultado.map((sticker) => (
+            <ImgStickerApp key={sticker.id} sticker={sticker} />
+          ))}
+
+          {/* <picture className="hover:transition-transform hover:rotate-2">
             <img
               src="https://upload.wikimedia.org/wikipedia/commons/a/a3/Image-not-found.png?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original"
               alt="img1"
@@ -30,7 +59,7 @@ const HomeScreen = () => {
               src="https://upload.wikimedia.org/wikipedia/commons/a/a3/Image-not-found.png?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original"
               alt="img1"
             />
-          </picture>
+          </picture> */}
         </div>
       </section>
     </div>
