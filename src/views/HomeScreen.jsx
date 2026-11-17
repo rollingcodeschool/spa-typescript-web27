@@ -2,10 +2,12 @@ import { useState } from "react";
 import ImgStickerApp from "../components/ImgStickerApp";
 import { stickersNerd } from "../data/stickers";
 import { useEffect } from "react";
+import ModalStickerInfoApp from "../components/ModalStickerInfoApp";
 
 const HomeScreen = () => {
   const [stickers, setStickers] = useState([]);
   const [inputValue, setInputValue] = useState("");
+  const [idSticker, setIdSticker] = useState(null);
 
   useEffect(() => {
     cargaInicial();
@@ -18,6 +20,7 @@ const HomeScreen = () => {
     setStickers(JSON.parse(localStorage.getItem("stickers")));
   }
 
+  //Buscador
   const resultado = stickers.filter((sticker) =>
     sticker.nombre.toLowerCase().includes(inputValue.toLowerCase()),
   );
@@ -39,7 +42,11 @@ const HomeScreen = () => {
       <section className="mt-8">
         <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-3">
           {resultado.map((sticker) => (
-            <ImgStickerApp key={sticker.id} sticker={sticker} />
+            <ImgStickerApp
+              key={sticker.id}
+              sticker={sticker}
+              guardarSticker={setIdSticker}
+            />
           ))}
 
           {/* <picture className="hover:transition-transform hover:rotate-2">
@@ -62,6 +69,11 @@ const HomeScreen = () => {
           </picture> */}
         </div>
       </section>
+      {idSticker != null && (
+        <section id="modal">
+          <ModalStickerInfoApp />
+        </section>
+      )}
     </div>
   );
 };

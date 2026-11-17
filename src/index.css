@@ -14,3 +14,12 @@
 .sticker-img:hover {
   transform: scale(1.1) rotate(-3deg);
 }
+
+.modal {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  inset: 0;
+  position: absolute;
+  background-color: rgba(128, 128, 128, 0.666);
+}
