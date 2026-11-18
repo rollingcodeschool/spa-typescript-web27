@@ -25,6 +25,10 @@ const HomeScreen = () => {
     sticker.nombre.toLowerCase().includes(inputValue.toLowerCase()),
   );
 
+  const getStickerById = () => {
+    return stickers.find((item) => item.id === idSticker);
+  };
+
   return (
     <div className="mx-auto w-1/2 pt-8 text-center mb-8">
       <h1 className="text-4xl font-bold">Stickers Nerds</h1>
@@ -70,9 +74,15 @@ const HomeScreen = () => {
         </div>
       </section>
       {idSticker != null && (
-        <section id="modal">
-          <ModalStickerInfoApp />
-        </section>
+        <div
+          id="modal"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-gray-500/60"
+        >
+          <ModalStickerInfoApp
+            getStickerById={getStickerById}
+            setIdSticker={setIdSticker}
+          />
+        </div>
       )}
     </div>
   );
