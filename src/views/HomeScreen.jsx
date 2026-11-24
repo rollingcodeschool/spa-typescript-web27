@@ -30,7 +30,7 @@ const HomeScreen = () => {
   };
 
   return (
-    <div className="mx-auto w-1/2 pt-8 text-center mb-8">
+    <div className="mx-auto md:w-1/2 pt-8 text-center mb-8 px-2">
       <h1 className="text-4xl font-bold">Stickers Nerds</h1>
       <section className="mt-5">
         <form>
@@ -52,25 +52,6 @@ const HomeScreen = () => {
               guardarSticker={setIdSticker}
             />
           ))}
-
-          {/* <picture className="hover:transition-transform hover:rotate-2">
-            <img
-              src="https://upload.wikimedia.org/wikipedia/commons/a/a3/Image-not-found.png?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original"
-              alt="img1"
-            />
-          </picture>
-          <picture className="hover:transition-transform hover:rotate-2">
-            <img
-              src="https://upload.wikimedia.org/wikipedia/commons/a/a3/Image-not-found.png?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original"
-              alt="img1"
-            />
-          </picture>
-          <picture className="hover:transition-transform hover:rotate-2">
-            <img
-              src="https://upload.wikimedia.org/wikipedia/commons/a/a3/Image-not-found.png?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original"
-              alt="img1"
-            />
-          </picture> */}
         </div>
       </section>
       {idSticker != null && (

@@ -1,6 +1,7 @@
 import { Outlet } from "react-router";
 import NavBarApp from "../components/NavBarApp";
 import FooterApp from "../components/FooterApp";
+import FavoritesIconApp from "../components/FavoritesIconApp";
 
 const LayoutApp = () => {
   return (
@@ -10,6 +11,7 @@ const LayoutApp = () => {
       </header>
       <main className="h-full">
         <Outlet />
+        <FavoritesIconApp />
       </main>
       <footer>
         <FooterApp />

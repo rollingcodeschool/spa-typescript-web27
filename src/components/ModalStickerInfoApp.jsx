@@ -1,7 +1,22 @@
 // import { useState } from "react";
+import { useContext } from "react";
+import { CartContext } from "../context/CartContext";
 
 const ModalStickerInfoApp = ({ getStickerById, setIdSticker }) => {
-  const { nombre, detalle, url } = getStickerById();
+  const { addCartItem } = useContext(CartContext);
+
+  const { nombre, detalle, url, id } = getStickerById();
+
+  const guardarEnFavoritos = () => {
+    const sticker = {
+      id,
+      nombre,
+      url,
+    };
+
+    addCartItem(sticker);
+    setIdSticker(null);
+  };
 
   return (
     <article className="max-w-1/3 bg-slate-200 rounded-2xl shadow-2xl">
@@ -18,8 +33,11 @@ const ModalStickerInfoApp = ({ getStickerById, setIdSticker }) => {
         <img className="sticker-img" src={url} alt={nombre} />
       </div>
       <div className="grid p-3">
-        <button className="bg-cyan-800 rounded-lg py-1 text-slate-200 hover:bg-cyan-900 transition-all ease-in-out delay-75">
-          Añadir al carrito
+        <button
+          onClick={guardarEnFavoritos}
+          className="bg-cyan-800 rounded-lg py-1 text-slate-200 hover:bg-cyan-900 transition-all ease-in-out delay-75"
+        >
+          Añadir a favoritos
         </button>
       </div>
     </article>

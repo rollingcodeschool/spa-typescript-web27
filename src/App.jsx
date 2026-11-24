@@ -1,21 +1,23 @@
 import { BrowserRouter, Routes, Route } from "react-router";
-import HomeScreen from "./views/HomeScreen";
-import AboutScreen from "./views/AboutScreen";
-import ErrorScreen from "./views/ErrorScreen";
-// import NavBarApp from "./components/NavBarApp";
-// import FooterApp from "./components/FooterApp";
-import LayoutApp from "./layout/LayoutApp";
+
+import PrimaryRoutes from "./routes/PrimaryRoutes";
+import LoginScreen from "./views/LoginScreen";
+import ProtectedRoutes from "./routes/ProtectedRoutes";
 
 const App = () => {
   return (
     <BrowserRouter>
       {/* <NavBarApp /> */}
       <Routes>
-        <Route path="/" element={<LayoutApp />}>
-          <Route index element={<HomeScreen />} />
-          <Route path="about" element={<AboutScreen />} />
-          <Route path="*" element={<ErrorScreen />} />
-        </Route>
+        <Route
+          path="/*"
+          element={
+            <ProtectedRoutes>
+              <PrimaryRoutes />
+            </ProtectedRoutes>
+          }
+        />
+        <Route path="login" element={<LoginScreen />} />
       </Routes>
       {/* <FooterApp /> */}
     </BrowserRouter>

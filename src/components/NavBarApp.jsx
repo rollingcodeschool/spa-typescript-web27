@@ -1,6 +1,9 @@
 import { NavLink, Link } from "react-router";
+import { useContext } from "react";
+import { UserContext } from "../context/UserContext";
 
 const NavBarApp = () => {
+  const { user } = useContext(UserContext);
   const itemsMenu = [
     {
       id: 1,
@@ -11,6 +14,11 @@ const NavBarApp = () => {
       id: 2,
       path: "about",
       text: "Sobre nosotros",
+    },
+    {
+      id: 3,
+      path: "/login",
+      text: "Cerrar sesión",
     },
   ];
 
@@ -36,6 +44,20 @@ const NavBarApp = () => {
             </NavLink>
           </li>
         ))}
+        {user?.rol === "admin" && (
+          <li>
+            <NavLink
+              className={({ isActive }) =>
+                isActive
+                  ? "text-slate-50 font-semibold underline"
+                  : " text-white"
+              }
+              to="/admin"
+            >
+              Admin⚙️
+            </NavLink>
+          </li>
+        )}
       </ul>
     </nav>
   );
