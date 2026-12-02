@@ -2,7 +2,7 @@ import { useContext } from "react";
 import { CartContext } from "../context/CartContext";
 
 const FavoritesIconApp = () => {
-  const { count } = useContext(CartContext);
+  const { count } = useContext(CartContext)!;
 
   console.log(count);
 

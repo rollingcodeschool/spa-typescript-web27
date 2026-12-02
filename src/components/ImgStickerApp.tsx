@@ -1,4 +1,11 @@
-const ImgStickerApp = ({ sticker, guardarSticker }) => {
+import type { Sticker } from "../types";
+
+interface Props {
+  sticker: Sticker;
+  guardarSticker: (id: number) => void;
+}
+
+const ImgStickerApp = ({ sticker, guardarSticker }: Props) => {
   return (
     <picture
       className="flex justify-center"

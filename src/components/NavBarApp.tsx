@@ -2,9 +2,15 @@ import { NavLink, Link } from "react-router";
 import { useContext } from "react";
 import { UserContext } from "../context/UserContext";
 
+interface MenuItem {
+  id: number;
+  path: string;
+  text: string;
+}
+
 const NavBarApp = () => {
-  const { user } = useContext(UserContext);
-  const itemsMenu = [
+  const { user } = useContext(UserContext)!;
+  const itemsMenu: MenuItem[] = [
     {
       id: 1,
       path: "/",

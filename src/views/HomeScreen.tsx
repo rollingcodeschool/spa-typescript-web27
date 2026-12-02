@@ -1,33 +1,30 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import ImgStickerApp from "../components/ImgStickerApp";
 import { stickersNerd } from "../data/stickers";
-import { useEffect } from "react";
 import ModalStickerInfoApp from "../components/ModalStickerInfoApp";
+import type { Sticker } from "../types";
 
 const HomeScreen = () => {
-  const [stickers, setStickers] = useState([]);
+  const [stickers] = useState<Sticker[]>(() => {
+    const guardados = localStorage.getItem("stickers");
+    return guardados ? (JSON.parse(guardados) as Sticker[]) : stickersNerd;
+  });
   const [inputValue, setInputValue] = useState("");
-  const [idSticker, setIdSticker] = useState(null);
+  const [idSticker, setIdSticker] = useState<number | null>(null);
 
+  // Si es la primera visita, dejamos la lista inicial en localStorage.
   useEffect(() => {
-    cargaInicial();
-  }, []);
-
-  function cargaInicial() {
-    if (!JSON.parse(localStorage.getItem("stickers"))) {
+    if (!localStorage.getItem("stickers")) {
       localStorage.setItem("stickers", JSON.stringify(stickersNerd));
     }
-    setStickers(JSON.parse(localStorage.getItem("stickers")));
-  }
+  }, []);
 
   //Buscador
   const resultado = stickers.filter((sticker) =>
     sticker.nombre.toLowerCase().includes(inputValue.toLowerCase()),
   );
 
-  const getStickerById = () => {
-    return stickers.find((item) => item.id === idSticker);
-  };
+  const stickerSeleccionado = stickers.find((item) => item.id === idSticker);
 
   return (
     <div className="mx-auto md:w-1/2 pt-8 text-center mb-8 px-2">
@@ -54,13 +51,13 @@ const HomeScreen = () => {
           ))}
         </div>
       </section>
-      {idSticker != null && (
+      {stickerSeleccionado && (
         <div
           id="modal"
           className="fixed inset-0 z-50 flex items-center justify-center bg-gray-500/60"
         >
           <ModalStickerInfoApp
-            getStickerById={getStickerById}
+            sticker={stickerSeleccionado}
             setIdSticker={setIdSticker}
           />
         </div>

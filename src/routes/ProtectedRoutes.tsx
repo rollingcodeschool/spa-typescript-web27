@@ -1,9 +1,13 @@
-import { useContext } from "react";
+import { useContext, type ReactNode } from "react";
 import { Navigate } from "react-router";
 import { UserContext } from "../context/UserContext";
 
-const ProtectedRoutes = ({ children }) => {
-  const { user } = useContext(UserContext);
+interface Props {
+  children: ReactNode;
+}
+
+const ProtectedRoutes = ({ children }: Props) => {
+  const { user } = useContext(UserContext)!;
 
   if (user) {
     return children;

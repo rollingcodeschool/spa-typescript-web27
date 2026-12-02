@@ -1,4 +1,4 @@
-import { useState, useContext, useEffect } from "react";
+import { useState, useContext, useEffect, type FormEvent } from "react";
 import { useNavigate } from "react-router";
 import { UserContext } from "../context/UserContext";
 
@@ -6,14 +6,14 @@ const LoginScreen = () => {
   const [correo, setCorreo] = useState("");
   const [password, setPassword] = useState("");
 
-  const { logIn, logOut } = useContext(UserContext);
+  const { logIn, logOut } = useContext(UserContext)!;
   const navigate = useNavigate();
 
   useEffect(() => {
     logOut();
-  }, []);
+  }, [logOut]);
 
-  const handleSubmit = (e) => {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const validar = logIn(correo, password);
 

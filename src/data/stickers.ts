@@ -1,4 +1,6 @@
-export const stickersNerd = [
+import type { Sticker } from "../types";
+
+export const stickersNerd: Sticker[] = [
   {
     id: 1,
     nombre: "Tux (Linux)",

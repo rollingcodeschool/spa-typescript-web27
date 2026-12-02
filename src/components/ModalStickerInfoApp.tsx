@@ -1,20 +1,19 @@
-// import { useState } from "react";
 import { useContext } from "react";
 import { CartContext } from "../context/CartContext";
+import type { Sticker } from "../types";
 
-const ModalStickerInfoApp = ({ getStickerById, setIdSticker }) => {
-  const { addCartItem } = useContext(CartContext);
+interface Props {
+  sticker: Sticker;
+  setIdSticker: (id: number | null) => void;
+}
 
-  const { nombre, detalle, url, id } = getStickerById();
+const ModalStickerInfoApp = ({ sticker, setIdSticker }: Props) => {
+  const { addCartItem } = useContext(CartContext)!;
+
+  const { nombre, detalle, url, id } = sticker;
 
   const guardarEnFavoritos = () => {
-    const sticker = {
-      id,
-      nombre,
-      url,
-    };
-
-    addCartItem(sticker);
+    addCartItem({ id, nombre, url });
     setIdSticker(null);
   };
 
