@@ -28,4 +28,6 @@ const getStickers = (): returnData => {
   }
 };
 
+//Borrar un sticker
+
 export { getStickers };
