@@ -1,10 +1,29 @@
+import { useState, type ChangeEvent } from "react";
 import { Sticker } from "../types";
 
-const ModalStickerUpdateApp = () => {
+interface Props {
+  hideModal: () => void;
+  sticker: Sticker;
+}
+
+const ModalStickerUpdateApp = ({ hideModal, sticker }: Props) => {
+  const [inputsValues, setInputsValues] = useState<Sticker>(sticker);
+
+  const handleChange = (
+    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
+    console.log(e.target.name);
+    setInputsValues((prev) =>
+      prev ? { ...prev, [e.target.name]: e.target.value } : prev,
+    );
+  };
+
   return (
     <article className="w-full mx-2 md:w-1/2 bg-slate-200 rounded-2xl shadow-2xl">
       <header className="flex justify-end bg-slate-500 px-2">
-        <button className="cursor-pointer">X</button>
+        <button className="cursor-pointer" onClick={hideModal}>
+          X
+        </button>
       </header>
       <form>
         <section className="px-3">
@@ -18,6 +37,8 @@ const ModalStickerUpdateApp = () => {
             <input
               id="nombre"
               name="nombre"
+              value={inputsValues.nombre}
+              onChange={handleChange}
               required
               className="w-full rounded-lg border border-slate-300 px-4 py-2 outline-none focus:border-violet-500 focus:ring-4 focus:ring-violet-100"
             />
@@ -33,6 +54,8 @@ const ModalStickerUpdateApp = () => {
             <textarea
               id="detalle"
               name="detalle"
+              value={inputsValues.detalle}
+              onChange={handleChange}
               required
               rows={4}
               className="w-full resize-y rounded-lg border border-slate-300 px-4 py-2 outline-none focus:border-violet-500 focus:ring-4 focus:ring-violet-100"
@@ -49,6 +72,8 @@ const ModalStickerUpdateApp = () => {
             <input
               id="url"
               name="url"
+              value={inputsValues.url}
+              onChange={handleChange}
               type="url"
               required
               className="w-full rounded-lg border border-slate-300 px-4 py-2 outline-none focus:border-violet-500 focus:ring-4 focus:ring-violet-100"
