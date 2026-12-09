@@ -40,6 +40,15 @@ const AdminScreen = () => {
 
   const hideModal = () => setShowModal(false);
 
+  //Actualizar Stickers
+  function actualizarSticker(datos: Sticker) {
+    const updateSticker = stickers.map((sticker) =>
+      sticker.id === datos.id ? datos : sticker,
+    );
+    setStickers(updateSticker);
+    localStorage.setItem("stickers", JSON.stringify(updateSticker));
+  }
+
   return (
     <>
       <div className="flex justify-center pt-8">
@@ -101,7 +110,11 @@ const AdminScreen = () => {
       {/* MODAL  */}
       {showModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-gray-500/60">
-          <ModalStickerUpdateApp hideModal={hideModal} sticker={sticker} />
+          <ModalStickerUpdateApp
+            hideModal={hideModal}
+            sticker={sticker}
+            actualizarSticker={actualizarSticker}
+          />
         </div>
       )}
     </>

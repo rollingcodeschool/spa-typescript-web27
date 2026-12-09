@@ -1,13 +1,18 @@
-import { useState, type ChangeEvent } from "react";
+import { useState, type ChangeEvent, type SubmitEvent } from "react";
 import { Sticker } from "../types";
 
 interface Props {
   hideModal: () => void;
-  sticker: Sticker;
+  sticker: Sticker | null;
+  actualizarSticker: (datos: Sticker) => void;
 }
 
-const ModalStickerUpdateApp = ({ hideModal, sticker }: Props) => {
-  const [inputsValues, setInputsValues] = useState<Sticker>(sticker);
+const ModalStickerUpdateApp = ({
+  hideModal,
+  sticker,
+  actualizarSticker,
+}: Props) => {
+  const [inputsValues, setInputsValues] = useState<Sticker | null>(sticker);
 
   const handleChange = (
     e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -18,6 +23,14 @@ const ModalStickerUpdateApp = ({ hideModal, sticker }: Props) => {
     );
   };
 
+  const handleSubmit = (e: SubmitEvent) => {
+    e.preventDefault(); //no se refresque la pantalla
+    if (inputsValues) {
+      actualizarSticker(inputsValues);
+      hideModal();
+    }
+  };
+
   return (
     <article className="w-full mx-2 md:w-1/2 bg-slate-200 rounded-2xl shadow-2xl">
       <header className="flex justify-end bg-slate-500 px-2">
@@ -25,7 +38,7 @@ const ModalStickerUpdateApp = ({ hideModal, sticker }: Props) => {
           X
         </button>
       </header>
-      <form>
+      <form onSubmit={handleSubmit}>
         <section className="px-3">
           <div>
             <label
@@ -37,7 +50,7 @@ const ModalStickerUpdateApp = ({ hideModal, sticker }: Props) => {
             <input
               id="nombre"
               name="nombre"
-              value={inputsValues.nombre}
+              value={inputsValues?.nombre}
               onChange={handleChange}
               required
               className="w-full rounded-lg border border-slate-300 px-4 py-2 outline-none focus:border-violet-500 focus:ring-4 focus:ring-violet-100"
@@ -54,7 +67,7 @@ const ModalStickerUpdateApp = ({ hideModal, sticker }: Props) => {
             <textarea
               id="detalle"
               name="detalle"
-              value={inputsValues.detalle}
+              value={inputsValues?.detalle}
               onChange={handleChange}
               required
               rows={4}
@@ -72,7 +85,7 @@ const ModalStickerUpdateApp = ({ hideModal, sticker }: Props) => {
             <input
               id="url"
               name="url"
-              value={inputsValues.url}
+              value={inputsValues?.url}
               onChange={handleChange}
               type="url"
               required
